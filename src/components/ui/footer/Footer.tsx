@@ -23,15 +23,21 @@ interface Props {
     id: string;
     address: string;
     phoneNumber: string;
-    map_iframe: string | undefined | null;
     createdAt: Date;
     updatedAt: Date;
   } | null;
+  donations?: Array<{
+    id: string;
+    bankName: string;
+    accountNumber: string;
+    accountHolder?: string | null;
+    currency?: string | null;
+  }> | null;
 }
 
-export default function Footer( { id, siteName, logoUrl, footer, description, facebookUrl, twitterUrl, instagramUrl, linkedinUrl, youtubeUrl, tiktokUrl, siteColor, siteColorText, policyPrivacyText }: Props ) {
+export default function Footer( { id, siteName, logoUrl, footer, donations, description, facebookUrl, twitterUrl, instagramUrl, linkedinUrl, youtubeUrl, tiktokUrl, siteColor, siteColorText, policyPrivacyText }: Props ) {
 
-  const { address = '', phoneNumber = '', map_iframe = '' } = footer || {};
+  const { address = '', phoneNumber = '' } = footer || {};
   const colorText = siteColorText || '#FFFFFF';
   const descripcionSite = description ? description : 'Descripción de la web';
 
@@ -64,14 +70,33 @@ export default function Footer( { id, siteName, logoUrl, footer, description, fa
                       </h6>
                     </div>
                   </div>
-                  {/* Mapa de Google */}
-                  <div className="lg:col-span-4 md:col-span-12 grid items-center">
-                    { map_iframe && (
-                      <div
-                        dangerouslySetInnerHTML={ { __html: map_iframe } }
-                        className="w-full h-[300px] md:h-[200px] rounded-md overflow-hidden"
-                      ></div>
-                    ) }
+                  {/* Donaciones */}
+                  <div className="lg:col-span-4 md:col-span-12 grid items-start">
+                    <div className="text-left">
+                      <h6 className="tracking-[0px] font-semibold" style={ { color: colorText } }>
+                        Donaciones
+                      </h6>
+                      <p className="mt-2 text-sm opacity-90" style={ { color: colorText } }>
+                        Apoya nuestra misión con tu aporte. Gracias por tu generosidad.
+                      </p>
+                      {
+                        donations && donations.length > 0 ? (
+                          <ul className="mt-4 space-y-2">
+                            { donations.map( (d) => (
+                              <li key={ d.id } className="text-sm" style={ { color: colorText } }>
+                                <span className="font-semibold">{ d.bankName }</span> — { d.accountNumber }
+                                { d.accountHolder ? ` · ${ d.accountHolder }` : '' }
+                                { d.currency ? ` · ${ d.currency }` : '' }
+                              </li>
+                            ) ) }
+                          </ul>
+                        ) : (
+                          <p className="mt-4 text-sm opacity-75" style={ { color: colorText } }>
+                            Próximamente compartiremos nuestras cuentas para donaciones.
+                          </p>
+                        )
+                      }
+                    </div>
                   </div>
 
                 </div>

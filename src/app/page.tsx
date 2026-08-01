@@ -7,7 +7,7 @@ import siteId from '@/utils/getSiteId';
 
 export default async function Page() {
 
-  const { siteSettings, hero, welcome, aboutUs, gratitude, testimonies, serviceSettings, services, resources, parallax, newsletter, footer } = await getDataPage();
+  const { siteSettings, hero, welcome, aboutUs, gratitude, testimonies, serviceSettings, services, resources, parallax, newsletter, footer, donations } = await getDataPage();
 
   return (
     <>
@@ -113,6 +113,7 @@ export default async function Page() {
         siteColor={ siteSettings?.siteColor }
         siteColorText={ siteSettings?.siteColorText }
         policyPrivacyText={ siteSettings?.policyPrivacyText }
+        donations={ donations }
       />
 
     </>
