@@ -1,6 +1,7 @@
 import { getFooter } from '@/actions/auth/footer/get-footer';
 import { FormFooter, Wrapper } from '@/components';
 import siteId from '@/utils/getSiteId';
+import DonationsManager from '@/components/ui/admin/footer/DonationsManager';
 
 
 export default async function FooterPage() {
@@ -17,6 +18,9 @@ export default async function FooterPage() {
               footer ? ( <FormFooter footer={ footer } siteId={ siteId } /> ) : ( <FormFooter siteId={ siteId } /> )
             }
 
+          </div>
+          <div className="mt-8">
+            <DonationsManager siteId={ siteId } />
           </div>
         </div>
       </div>
