@@ -82,7 +82,7 @@ export default function Footer( { id, siteName, logoUrl, footer, donations, desc
                       </p>
                       {
                         donations && donations.length > 0 ? (
-                          <ul className="mt-4 space-y-3">
+                          <ul className="mt-4 space-y-1">
                             { donations.map( (d) => (
                               <li key={ d.id } className="text-sm">
                                 <div className="rounded-md px-3 py-2 bg-white/10 backdrop-blur-[1px] border border-white/10">
