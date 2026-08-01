@@ -222,7 +222,7 @@ export default function Footer( { id, siteName, logoUrl, footer, description, fa
         <div className="py-[30px] px-0 border-t" style={ { borderColor: colorText } }>
           <div className="container relative text-center">
             <div className="grid items-center">
-              <Link href="https://narvaldreams.com" className="text-center" target="_blank">
+              <Link href="#" className="text-center" target="_blank">
                 <p className="mb-0" style={ { color: colorText } }>© { new Date().getFullYear() } <i className="mdi mdi-heart text-red-600"></i></p>
               </Link>
             </div>

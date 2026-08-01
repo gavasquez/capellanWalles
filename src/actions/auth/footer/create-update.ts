@@ -22,7 +22,6 @@ export const createUpdateFooter = async (formData: FormData, siteId: string) => 
         data: {
           address: formData.get("address")!.toString(),
           phoneNumber: formData.get("phoneNumber")!.toString(),
-          map_iframe: formData.get("map_iframe")!.toString(),
         },
       });
       message = "Se actualizó el pie de pagina con exito";
@@ -32,7 +31,6 @@ export const createUpdateFooter = async (formData: FormData, siteId: string) => 
           siteId: siteId,
           address: formData.get("address")!.toString(),
           phoneNumber: formData.get("phoneNumber")!.toString(),
-          map_iframe: formData.get("map_iframe")!.toString(),
         },
       });
       message = "Se creo el pie de pagina con exito";

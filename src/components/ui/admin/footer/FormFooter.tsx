@@ -9,14 +9,12 @@ import { Spinner } from '../spinner/Spinner';
 export interface FormInputs {
   address: string;
   phoneNumber: string;
-  map_iframe: string;
 }
 
 interface Footer {
   id: string;
   address: string;
   phoneNumber: string;
-  map_iframe: string | undefined | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -39,13 +37,13 @@ export const FormFooter = ( { footer, siteId }: Props ) => {
     setLoading( true );
     setMessage( "" );
 
-    const { address, phoneNumber, map_iframe } = data;
+    const { address, phoneNumber } = data;
 
     const formData = new FormData();
 
     formData.append( "address", address );
     formData.append( "phoneNumber", phoneNumber );
-    formData.append( "map_iframe", map_iframe );
+    // map_iframe eliminado
 
     const { message, ok } = await createUpdateFooter( formData, siteId );
 
@@ -62,7 +60,6 @@ export const FormFooter = ( { footer, siteId }: Props ) => {
     if ( footer ) {
       setValue( "address", footer.address );
       setValue( "phoneNumber", footer.phoneNumber );
-      setValue( "map_iframe", footer.map_iframe ? footer.map_iframe : '' );
     }
   }, [] );
 
@@ -128,19 +125,7 @@ export const FormFooter = ( { footer, siteId }: Props ) => {
             />
           </div>
         </div>
-        {/* Campo de texto para el iframe de Google Maps */}
-        <div className="sm:col-span-3">
-          <label htmlFor="description" className="block text-sm/6 font-medium text-gray-900">Iframe de Google Maps</label>
-          <div className="mt-2">
-            <input
-              type="text"
-              id="siteName"
-              placeholder="Ingresa el iframe de Google Maps"
-              { ...register( 'map_iframe' ) }
-              className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm"
-            />
-          </div>  
-        </div>
+        
 
         <div className="sm:col-span-3 text-end">
           <button

@@ -17,6 +17,7 @@ export const getDataPage = async () => {
     parallax,
     newsletter,
     footer,
+    donations,
   ] = await Promise.all([
     prisma.siteSettings.findUnique({
       where: {
@@ -93,6 +94,10 @@ export const getDataPage = async () => {
         siteId: siteId,
       }
     }),
+    prisma.donationAccount.findMany({
+      where: { siteId: siteId },
+      orderBy: { createdAt: 'desc' },
+    }),
   ]);
 
   return {
@@ -108,5 +113,6 @@ export const getDataPage = async () => {
     parallax,
     newsletter,
     footer,
+    donations,
   };
 };

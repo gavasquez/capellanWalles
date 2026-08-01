@@ -128,7 +128,7 @@ export default function CommunitySection({ textColor, siteColor, siteId }: Props
           <button
             onClick={handleParticipate}
             disabled={loading}
-            className="inline-block px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-block px-8 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg shadow-black/20 hover:shadow-xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ 
               backgroundColor: siteColor || '#d4af37',
               color: textColor || '#ffffff'
