@@ -32,24 +32,26 @@ export default async function DonationsManager({ siteId }: { siteId: string }) {
                   <td className="px-4 py-2">{d.accountHolder || '-'}</td>
                   <td className="px-4 py-2">{d.currency || '-'}</td>
                   <td className="px-4 py-2 text-right">
-                    <details>
-                      <summary className="cursor-pointer text-blue-600 hover:underline inline">Editar</summary>
-                      <div className="mt-3 space-y-3">
-                        <form action={async (formData: FormData) => { 'use server'; await updateDonation(formData); }} className="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
-                          <input type="hidden" name="id" defaultValue={d.id} />
-                          <input name="bankName" defaultValue={d.bankName} required placeholder="Banco" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
-                          <input name="accountNumber" defaultValue={d.accountNumber} required placeholder="Nº de cuenta" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
-                          <input name="accountHolder" defaultValue={d.accountHolder ?? ''} placeholder="Titular" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
-                          <input name="currency" defaultValue={d.currency ?? ''} placeholder="Moneda" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
-                          <div className="flex gap-3 justify-end">
-                            <button className="bg-indigo-600 text-white font-medium py-2 px-4 rounded-md hover:bg-indigo-700 transition-all">Guardar</button>
-                          </div>
-                        </form>
-                        <form action={async () => { 'use server'; await removeDonation(d.id); }} className="text-right">
-                          <button type="submit" className="text-red-600 hover:underline">Eliminar</button>
-                        </form>
-                      </div>
-                    </details>
+                    <div className="flex gap-4 justify-end items-start">
+                      <details>
+                        <summary className="cursor-pointer text-blue-600 hover:underline inline">Editar</summary>
+                        <div className="mt-3">
+                          <form action={async (formData: FormData) => { 'use server'; await updateDonation(formData); }} className="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+                            <input type="hidden" name="id" defaultValue={d.id} />
+                            <input name="bankName" defaultValue={d.bankName} required placeholder="Banco" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
+                            <input name="accountNumber" defaultValue={d.accountNumber} required placeholder="Nº de cuenta" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
+                            <input name="accountHolder" defaultValue={d.accountHolder ?? ''} placeholder="Titular" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
+                            <input name="currency" defaultValue={d.currency ?? ''} placeholder="Moneda" className="block w-full rounded-md bg-white px-3 py-1.5 text-sm text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600" />
+                            <div className="flex gap-3 justify-end">
+                              <button className="bg-indigo-600 text-white font-medium py-2 px-4 rounded-md hover:bg-indigo-700 transition-all">Guardar</button>
+                            </div>
+                          </form>
+                        </div>
+                      </details>
+                      <form action={async () => { 'use server'; await removeDonation(d.id); }}>
+                        <button type="submit" className="text-red-600 hover:underline">Eliminar</button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               </React.Fragment>

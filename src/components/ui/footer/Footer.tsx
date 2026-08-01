@@ -73,20 +73,28 @@ export default function Footer( { id, siteName, logoUrl, footer, donations, desc
                   {/* Donaciones */}
                   <div className="lg:col-span-4 md:col-span-12 grid items-start">
                     <div className="text-left">
-                      <h6 className="tracking-[0px] font-semibold" style={ { color: colorText } }>
+                      <h6 className="tracking-[0px] font-semibold flex items-center gap-2" style={ { color: colorText } }>
+                        <span aria-hidden>🤝</span>
                         Donaciones
                       </h6>
                       <p className="mt-2 text-sm opacity-90" style={ { color: colorText } }>
-                        Apoya nuestra misión con tu aporte. Gracias por tu generosidad.
+                        Apoya nuestra misión con tu aporte. ¡Gracias por tu generosidad!
                       </p>
                       {
                         donations && donations.length > 0 ? (
-                          <ul className="mt-4 space-y-2">
+                          <ul className="mt-4 space-y-3">
                             { donations.map( (d) => (
-                              <li key={ d.id } className="text-sm" style={ { color: colorText } }>
-                                <span className="font-semibold">{ d.bankName }</span> — { d.accountNumber }
-                                { d.accountHolder ? ` · ${ d.accountHolder }` : '' }
-                                { d.currency ? ` · ${ d.currency }` : '' }
+                              <li key={ d.id } className="text-sm">
+                                <div className="rounded-md px-3 py-2 bg-white/10 backdrop-blur-[1px] border border-white/10">
+                                  <div className="flex items-center justify-between flex-wrap gap-x-2 gap-y-1" style={ { color: colorText } }>
+                                    <span className="font-semibold">{ d.bankName }</span>
+                                    <span className="font-mono text-[13px] opacity-90">{ d.accountNumber }</span>
+                                  </div>
+                                  <div className="mt-1 flex items-center gap-3 text-[13px] opacity-90" style={ { color: colorText } }>
+                                    { d.accountHolder && <span>{ d.accountHolder }</span> }
+                                    { d.currency && <span className="px-1.5 py-0.5 rounded border border-white/20 text-[12px]">{ d.currency }</span> }
+                                  </div>
+                                </div>
                               </li>
                             ) ) }
                           </ul>
