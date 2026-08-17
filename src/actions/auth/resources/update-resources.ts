@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import prisma from "@/lib/prisma";
 
 interface CreateResourceInput {
@@ -22,6 +24,9 @@ export const createResource = async (data: CreateResourceInput) => {
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin/resources");
+
     return { success: true, message: 'Recurso creado' };
   } catch (error) {
     console.error('Error creating resource:', error);
@@ -34,6 +39,9 @@ export const deleteResource = async (id: string) => {
     await prisma.resource.delete({
       where: { id },
     });
+
+    revalidatePath("/");
+    revalidatePath("/admin/resources");
 
     return { success: true };
   } catch (error) {
@@ -53,6 +61,9 @@ export const toggleFeatured = async (id: string) => {
       where: { id },
       data: { featured: !resource?.featured },
     });
+
+    revalidatePath("/");
+    revalidatePath("/admin/resources");
 
     return { success: true };
   } catch (error) {

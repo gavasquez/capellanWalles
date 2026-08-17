@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import prisma from "@/lib/prisma";
 
 interface UpdateWelcomeInput {
@@ -30,6 +32,9 @@ export const updateWelcome = async (data: UpdateWelcomeInput) => {
         },
       });
     }
+
+    revalidatePath("/");
+    revalidatePath("/admin/welcome");
 
     return { success: true, message: 'Sección de bienvenida actualizada' };
   } catch (error) {

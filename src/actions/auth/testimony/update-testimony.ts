@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import prisma from "@/lib/prisma";
 
 interface CreateTestimonyInput {
@@ -19,6 +21,9 @@ export const createTestimony = async (data: CreateTestimonyInput) => {
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin/testimonies");
+
     return { success: true, message: 'Testimonio creado y aprobado' };
   } catch (error) {
     console.error('Error creating testimony:', error);
@@ -33,6 +38,9 @@ export const approveTestimony = async (id: string) => {
       data: { approved: true },
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin/testimonies");
+
     return { success: true };
   } catch (error) {
     console.error('Error approving testimony:', error);
@@ -45,6 +53,9 @@ export const deleteTestimony = async (id: string) => {
     await prisma.testimony.delete({
       where: { id },
     });
+
+    revalidatePath("/");
+    revalidatePath("/admin/testimonies");
 
     return { success: true };
   } catch (error) {
