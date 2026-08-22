@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 
@@ -28,6 +29,8 @@ export async function POST(request: NextRequest) {
         siteId: siteId,
       },
     });
+
+    revalidatePath('/admin/testimonies');
 
     return NextResponse.json(
       { 

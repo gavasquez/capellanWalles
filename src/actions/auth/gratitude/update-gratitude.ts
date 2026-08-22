@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import prisma from "@/lib/prisma";
 
 interface UpdateGratitudeInput {
@@ -38,6 +40,9 @@ export const updateGratitude = async (data: UpdateGratitudeInput) => {
       });
     }
 
+    revalidatePath("/");
+    revalidatePath("/admin/gratitude");
+
     return { success: true, message: 'Sección de gratitud actualizada' };
   } catch (error) {
     console.error('Error updating gratitude:', error);
@@ -58,6 +63,9 @@ export const addGratitudeItem = async (data: AddGratitudeItemInput) => {
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin/gratitude");
+
     return { success: true, message: 'Ítem agregado' };
   } catch (error) {
     console.error('Error adding gratitude item:', error);
@@ -70,6 +78,9 @@ export const deleteGratitudeItem = async (itemId: string) => {
     await prisma.gratitudeItem.delete({
       where: { id: itemId },
     });
+
+    revalidatePath("/");
+    revalidatePath("/admin/gratitude");
 
     return { success: true };
   } catch (error) {

@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import prisma from "@/lib/prisma";
 
 interface UpdateNewsletterInput {
@@ -31,6 +33,9 @@ export const updateNewsletter = async (data: UpdateNewsletterInput) => {
         },
       });
     }
+
+    revalidatePath("/");
+    revalidatePath("/admin/newsletter");
 
     return { success: true, message: 'Newsletter actualizado' };
   } catch (error) {
